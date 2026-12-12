@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ถึงแก้ม จากปูน 💗</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; overflow: hidden; color: #74465a;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #fff8fc, #ffe5f0 55%, #ffd6e7);
+  }
+  .card {
+    position: relative; width: min(100%, 440px); padding: 38px 26px;
+    text-align: center; border: 1px solid #fff;
+    border-radius: 28px; background: rgba(255,255,255,.86);
+    box-shadow: 0 18px 55px rgba(190, 105, 145, .18);
+  }
+  .heart { font-size: 54px; animation: beat 1.2s infinite; display: inline-block; }
+  h1 { margin: 12px 0 8px; color: #d65d91; font-size: clamp(25px, 7vw, 34px); }
+  p { line-height: 1.8; margin: 10px 0 20px; }
+  button {
+    border: 0; border-radius: 999px; padding: 13px 24px; margin: 6px;
+    background: #e979a8; color: white; font-size: 16px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 7px 16px rgba(217, 104, 151, .22);
+    transition: transform .2s, background .2s;
+  }
+  button:hover { transform: translateY(-2px); background: #d95f93; }
+  .secondary { background: #f7dce8; color: #a34f75; box-shadow: none; }
+  .letter {
+    display: none; margin-top: 22px; padding: 20px; text-align: left;
+    background: #fff5f9; border: 1px dashed #efa5c3; border-radius: 18px;
+    animation: appear .5s ease both;
+  }
+  .letter.show { display: block; }
+  .letter p { margin: 0; white-space: pre-line; }
+  .small { font-size: 13px; color: #a77b8e; margin-top: 22px; }
+  .float {
+    position: fixed; bottom: -30px; color: rgba(220, 93, 145, .45);
+    animation: rise linear forwards; pointer-events: none;
+  }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+  @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rise { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="heart">💗</div>
+  <h1>ถึงแก้ม มีอะไรอยากบอก...</h1>
+  <p>เราอาจจะไม่เก่งเรื่องพูดความรู้สึก<br>แต่มีบางอย่างที่อยากให้เธอได้อ่านนะ</p>
+  <button id="openBtn" type="button">เปิดอ่านข้อความ 💌</button>
+  <section class="letter" id="letter" aria-live="polite">
+    <p>ถึงแก้ม,
+
+ปูนอยากบอกว่า ปูนดีใจทุกครั้งที่ได้คุยกับแก้มนะ
+รอยยิ้มและความเป็นแก้มทำให้วันธรรมดาของปูนพิเศษขึ้น
+
+ปูนไม่อยากเร่งรัดอะไร แค่อยากให้แก้มรู้ว่า
+ปูนรู้สึกดี ๆ กับแก้มนะ 💗
+
+ถ้าแก้มไม่ได้รู้สึกเหมือนกันก็ไม่เป็นไร
+ปูนยังเคารพความรู้สึกของแก้มเสมอ
+ขอบคุณที่อ่านจนถึงตรงนี้นะ
+
+จาก ปูน
+นฤพล สงวนวงค์</p>
+  </section>
+  <p class="small">ทำด้วยความตั้งใจ • จากปูน (นฤพล สงวนวงค์) 💕</p>
+</main>
+<script>
+  const openBtn = document.getElementById('openBtn');
+  const letter = document.getElementById('letter');
+  openBtn.addEventListener('click', () => {
+    letter.classList.add('show');
+    openBtn.textContent = 'ส่งหัวใจให้เธอ 💖';
+    openBtn.onclick = () => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💖';
+      heart.style.position = 'fixed';
+      heart.style.left = '50%'; heart.style.top = '45%';
+      heart.style.transform = 'translate(-50%, -50%)';
+      heart.style.zIndex = '5';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1100);
+    };
+  });
+  function makeHeart() {
+    const el = document.createElement('span');
+    el.className = 'float';
+    el.textContent = Math.random() > .5 ? '♥' : '♡';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (14 + Math.random() * 22) + 'px';
+    el.style.animationDuration = (6 + Math.random() * 5) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 11500);
+  }
+  setInterval(makeHeart, 900);
+</script>
+</body>
+</html>
